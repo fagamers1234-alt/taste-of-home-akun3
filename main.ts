@@ -34,12 +34,23 @@ mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "entry.txt");
 writeFileSync(outPath, ENTRY, "utf8");
 
-// Read back and verify byte-for-byte, and that it still passes the gate.
+// Read back and verify byte-for-byte, and re-check EVERY gate on the
+// written content itself: length, single line, not whitespace-only, and
+// no leading/trailing spaces.
 const written = readFileSync(outPath, "utf8");
 if (written !== ENTRY) {
   throw new Error("verification failed: entry.txt does not match ENTRY");
 }
-if (written.length < 1 || written.length > 200 || written.includes("\n") || written.includes("\r") || written.trim().length === 0) {
-  throw new Error("verification failed: entry.txt fails the gate");
+if (written.length < 1 || written.length > 200) {
+  throw new Error("verification failed: entry.txt length out of 1-200");
+}
+if (written.includes("\n") || written.includes("\r")) {
+  throw new Error("verification failed: entry.txt is not a single line");
+}
+if (written.trim().length === 0) {
+  throw new Error("verification failed: entry.txt is whitespace-only");
+}
+if (written !== written.trim()) {
+  throw new Error("verification failed: entry.txt has leading or trailing spaces");
 }
 console.log(`Wrote ${written.length} characters to ${outPath}`);
