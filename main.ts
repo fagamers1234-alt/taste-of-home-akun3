@@ -6,13 +6,12 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// Entry: Sunday roast potatoes, and the one trick that makes them taste
-// like home — parboil, shake the pot until the edges fluff, roast in goose
-// fat. The crunch is the punchline: loud enough that the neighbours know
-// dinner is ready. (157 characters: named dish + one specific, doable trick
-// + a mouth-watering, funny landing.)
+// Entry (R2 revision after a mid-field R1): Mum's rendang and the one trick
+// that makes it taste like home — toast the grated coconut dark as coffee
+// (kerisik) before it melts into the beef. Named dish + one specific,
+// doable trick + a sensory, nostalgic landing.
 const ENTRY =
-  "Sunday roast potatoes: parboil them, shake the pot until the edges fluff, then roast in goose fat. The crunch is so loud the neighbours know dinner is ready.";
+  "Mum's rendang: toast the grated coconut until it's dark as coffee before it melts into the beef; one bite and the whole house smells like a holiday morning.";
 
 // Gate validation BEFORE writing: 1-200 chars, a single line with no
 // \n or \r, not whitespace-only, no leading/trailing spaces.
